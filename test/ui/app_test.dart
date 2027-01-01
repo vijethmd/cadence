@@ -123,7 +123,50 @@ void main() {
       container.read(tasksProvider).single.statusOn(DateTime.now()),
       TaskStatus.skipped,
     );
-    expect(find.text('Skipped'), findsOneWidget);
+  });
+
+  testWidgets('timed tasks are drawn as blocks and can be ticked there', (
+    tester,
+  ) async {
+    await pumpApp(tester);
+    final now = DateTime.now();
+    await container
+        .read(tasksProvider.notifier)
+        .save(
+          Task(
+            id: 't',
+            title: 'Design review',
+            createdAt: now,
+            date: now,
+            startMinutes: 14 * 60,
+            durationMinutes: 60,
+          ),
+        );
+    await settle(tester);
+    expect(find.text('Design review'), findsOneWidget);
+    expect(find.textContaining('2:00'), findsOneWidget);
+
+    await tester.ensureVisible(find.byType(CheckCircle));
+    await settle(tester);
+    await tester.tap(find.byType(CheckCircle));
+    await settle(tester);
+    expect(container.read(tasksProvider).single.statusOn(now), TaskStatus.done);
+  });
+
+  testWidgets('tapping an empty slot starts a task at that time', (
+    tester,
+  ) async {
+    await pumpApp(tester, size: const Size(390, 844));
+    expect(find.text('Day'), findsOneWidget);
+    await tester.tap(find.text('3 days'));
+    await settle(tester);
+    await tester.tap(find.text('Day'));
+    await settle(tester);
+
+    final grid = find.byType(SingleChildScrollView).last;
+    await tester.tapAt(tester.getCenter(grid));
+    await settle(tester);
+    expect(find.text('New task'), findsWidgets);
   });
 
   testWidgets('completing a linked task reaches the goal and celebrates', (

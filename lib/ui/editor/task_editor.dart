@@ -17,10 +17,16 @@ Future<void> openTaskEditor(
   BuildContext context, {
   Task? task,
   DateTime? date,
+  int? startMinutes,
   bool anytime = false,
 }) => showAdaptiveSheet(
   context,
-  builder: (_) => TaskEditor(task: task, initialDate: date, anytime: anytime),
+  builder: (_) => TaskEditor(
+    task: task,
+    initialDate: date,
+    initialStart: startMinutes,
+    anytime: anytime,
+  ),
 );
 
 class TaskEditor extends ConsumerStatefulWidget {
@@ -28,11 +34,16 @@ class TaskEditor extends ConsumerStatefulWidget {
     super.key,
     this.task,
     this.initialDate,
+    this.initialStart,
     this.anytime = false,
   });
 
   final Task? task;
   final DateTime? initialDate;
+
+  /// Minutes after midnight to start a new task at, as when a slot on the
+  /// timeline is tapped.
+  final int? initialStart;
   final bool anytime;
 
   @override
@@ -58,6 +69,13 @@ class _TaskEditorState extends ConsumerState<TaskEditor> {
           date: widget.anytime
               ? null
               : dateOnly(widget.initialDate ?? DateTime.now()),
+          startMinutes: widget.anytime ? null : widget.initialStart,
+          durationMinutes: widget.anytime || widget.initialStart == null
+              ? null
+              : 60,
+          reminderMinutes: widget.anytime || widget.initialStart == null
+              ? null
+              : defaultReminderLead,
         );
     _title = TextEditingController(text: _draft.title);
     _notes = TextEditingController(text: _draft.notes);
@@ -355,8 +373,7 @@ class _TaskEditorState extends ConsumerState<TaskEditor> {
                               : null,
                           options: {
                             null: 'No place',
-                            for (final pl in places)
-                              pl.id: '${pl.emoji} ${pl.name}',
+                            for (final pl in places) pl.id: pl.name,
                             '+': 'New place…',
                           },
                           onChanged: (v) async {
@@ -397,8 +414,7 @@ class _TaskEditorState extends ConsumerState<TaskEditor> {
                                 : null,
                             options: {
                               null: 'No goal',
-                              for (final g in goals)
-                                g.id: '${g.emoji} ${g.title}',
+                              for (final g in goals) g.id: g.title,
                             },
                             onChanged: (v) => _set(_draft.copyWith(goalId: v)),
                           ),

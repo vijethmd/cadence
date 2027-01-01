@@ -5,6 +5,7 @@ import '../../domain/goal.dart';
 import '../../domain/goal_pace.dart';
 import '../../state/providers.dart';
 import '../editor/goal_editor.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'goal_detail.dart';
@@ -50,7 +51,7 @@ class GoalsPage extends ConsumerWidget {
         if (goals.isEmpty)
           SliverToBoxAdapter(
             child: EmptyState(
-              emoji: '🎯',
+              icon: Icons.flag_outlined,
               title: 'Set your first goal',
               message:
                   'Pick a target and a date, like 30,000 steps by the end of the '
@@ -115,7 +116,7 @@ class GoalCard extends StatelessWidget {
                   color: tag.bg,
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Text(goal.emoji, style: const TextStyle(fontSize: 19)),
+                child: Icon(goalIcon(goal.icon), size: 20, color: tag.fg),
               ),
               const SizedBox(width: 12),
               Expanded(

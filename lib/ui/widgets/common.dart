@@ -187,13 +187,13 @@ class SectionLabel extends StatelessWidget {
 class EmptyState extends StatelessWidget {
   const EmptyState({
     super.key,
-    required this.emoji,
+    required this.icon,
     required this.title,
     required this.message,
     this.action,
   });
 
-  final String emoji;
+  final IconData icon;
   final String title;
   final String message;
   final Widget? action;
@@ -204,7 +204,15 @@ class EmptyState extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 44, horizontal: 24),
       child: Column(
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 40)),
+          Container(
+            width: 64,
+            height: 64,
+            decoration: BoxDecoration(
+              color: context.palette.hover,
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, size: 28, color: context.palette.muted),
+          ),
           const SizedBox(height: 14),
           Text(
             title,

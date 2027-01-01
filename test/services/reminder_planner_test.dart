@@ -107,7 +107,7 @@ void main() {
     final goal = Goal(
       id: 'g',
       title: 'Walk 30,000 steps',
-      emoji: '👟',
+      icon: 'walk',
       target: 30000,
       unit: 'steps',
       startDate: DateTime(2027, 1, 1),
@@ -119,7 +119,7 @@ void main() {
     final reminders = plan(goals: [goal], limit: 500);
     expect(reminders.length, 31);
     expect(reminders.first.when, DateTime(2027, 1, 1, 20));
-    expect(reminders.first.title, '👟 Walk 30,000 steps');
+    expect(reminders.first.title, 'Walk 30,000 steps');
     expect(
       reminders.first.body,
       '30 days left · 6,000 of 30,000 steps · 775 steps a day to finish on time',

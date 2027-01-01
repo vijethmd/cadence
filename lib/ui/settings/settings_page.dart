@@ -440,7 +440,7 @@ class _About extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: Text(
-        'Cadence 1.0.0 · Map data © OpenStreetMap contributors',
+        'Cadence 1.1.0 · Map data © OpenStreetMap contributors',
         style: context.text.bodySmall!.copyWith(color: context.palette.faint),
         textAlign: TextAlign.center,
       ),

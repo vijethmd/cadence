@@ -1,3 +1,4 @@
+import 'icon_keys.dart';
 import '../core/hlc.dart';
 import 'syncable.dart';
 
@@ -9,7 +10,7 @@ class Place implements Syncable<Place> {
     required this.lat,
     required this.lng,
     this.radius = 150,
-    this.emoji = '📍',
+    this.icon = defaultPlaceIcon,
     this.hlc = Hlc.zero,
     this.deleted = false,
   });
@@ -17,7 +18,9 @@ class Place implements Syncable<Place> {
   @override
   final String id;
   final String name;
-  final String emoji;
+
+  /// Name of the icon, see `icon_keys.dart`.
+  final String icon;
   final double lat;
   final double lng;
 
@@ -30,7 +33,7 @@ class Place implements Syncable<Place> {
 
   Place copyWith({
     String? name,
-    String? emoji,
+    String? icon,
     double? lat,
     double? lng,
     double? radius,
@@ -39,7 +42,7 @@ class Place implements Syncable<Place> {
   }) => Place(
     id: id,
     name: name ?? this.name,
-    emoji: emoji ?? this.emoji,
+    icon: icon ?? this.icon,
     lat: lat ?? this.lat,
     lng: lng ?? this.lng,
     radius: radius ?? this.radius,
@@ -58,7 +61,7 @@ class Place implements Syncable<Place> {
   Map<String, dynamic> toJson() => {
     'id': id,
     'name': name,
-    'emoji': emoji,
+    'icon': icon,
     'lat': lat,
     'lng': lng,
     'radius': radius,
@@ -69,7 +72,7 @@ class Place implements Syncable<Place> {
   factory Place.fromJson(Map<String, dynamic> json) => Place(
     id: json['id'] as String,
     name: json['name'] as String? ?? '',
-    emoji: json['emoji'] as String? ?? '📍',
+    icon: readIconKey(json, defaultPlaceIcon),
     lat: (json['lat'] as num?)?.toDouble() ?? 0,
     lng: (json['lng'] as num?)?.toDouble() ?? 0,
     radius: (json['radius'] as num?)?.toDouble() ?? 150,

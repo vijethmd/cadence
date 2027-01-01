@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/task.dart';
 import '../../services/location/location_service.dart';
 import '../../state/providers.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'place_editor.dart';
@@ -37,7 +38,7 @@ class PlacesPage extends ConsumerWidget {
         if (places.isEmpty)
           SliverToBoxAdapter(
             child: EmptyState(
-              emoji: '🗺️',
+              icon: Icons.map_outlined,
               title: 'No places yet',
               message:
                   'Save the spots that matter, like home, work or the gym, then '
@@ -79,9 +80,10 @@ class PlacesPage extends ConsumerWidget {
                         color: p.hover,
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: Text(
-                        place.emoji,
-                        style: const TextStyle(fontSize: 20),
+                      child: Icon(
+                        placeIcon(place.icon),
+                        size: 21,
+                        color: p.text,
                       ),
                     ),
                     const SizedBox(width: 12),

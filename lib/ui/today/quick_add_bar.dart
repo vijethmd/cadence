@@ -201,7 +201,7 @@ class _QuickAddBarState extends ConsumerState<QuickAddBar> {
                         ),
                       if (place != null)
                         Pill(
-                          '${place.emoji} ${place.name}',
+                          place.name,
                           icon: Icons.near_me_outlined,
                           fg: p.accent,
                           bg: p.accent.withValues(alpha: 0.1),

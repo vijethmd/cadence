@@ -8,6 +8,7 @@ import '../../domain/goal.dart';
 import '../../domain/goal_pace.dart';
 import '../../state/providers.dart';
 import '../editor/goal_editor.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 import 'goal_widgets.dart';
@@ -167,10 +168,7 @@ class _GoalDetailState extends ConsumerState<GoalDetail> {
                       size: 92,
                       stroke: 8,
                       color: tag.fg,
-                      child: Text(
-                        goal.emoji,
-                        style: const TextStyle(fontSize: 34),
-                      ),
+                      child: Icon(goalIcon(goal.icon), size: 36, color: tag.fg),
                     ),
                     const SizedBox(width: 18),
                     Expanded(
@@ -202,9 +200,9 @@ class _GoalDetailState extends ConsumerState<GoalDetail> {
                     children: [
                       stat('${(goal.fraction * 100).round()}%', 'complete'),
                       stat(
-                        goal.isAchieved ? '🎉' : '${pace.daysLeft.abs()}',
+                        goal.isAchieved ? 'Done' : '${pace.daysLeft.abs()}',
                         goal.isAchieved
-                            ? 'achieved'
+                            ? 'goal achieved'
                             : pace.daysLeft < 0
                             ? 'days overdue'
                             : pace.daysLeft == 1

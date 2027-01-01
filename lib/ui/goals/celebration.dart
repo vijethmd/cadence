@@ -7,11 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/dates.dart';
 import '../../domain/goal.dart';
 import '../../state/providers.dart';
+import '../icons.dart';
 import '../theme.dart';
 
 /// Full-screen celebration shown the moment a goal is reached: a confetti
 /// burst from both lower corners, a shower from above, and a card that
-/// springs in with a ring drawing itself closed around the goal's emoji.
+/// springs in with a ring drawing itself closed around the goal's icon.
 class CelebrationOverlay extends ConsumerWidget {
   const CelebrationOverlay({super.key});
 
@@ -165,7 +166,7 @@ class _CelebrationState extends State<_Celebration>
       parent: _card,
       curve: const Interval(0.15, 0.7, curve: Curves.easeOutCubic),
     );
-    final emoji = CurvedAnimation(
+    final badge = CurvedAnimation(
       parent: _card,
       curve: const Interval(0.45, 1, curve: Curves.elasticOut),
     );
@@ -244,10 +245,11 @@ class _CelebrationState extends State<_Celebration>
                                   ),
                                 ),
                                 ScaleTransition(
-                                  scale: emoji,
-                                  child: Text(
-                                    goal.emoji,
-                                    style: const TextStyle(fontSize: 52),
+                                  scale: badge,
+                                  child: Icon(
+                                    goalIcon(goal.icon),
+                                    size: 54,
+                                    color: tag.fg,
                                   ),
                                 ),
                               ],

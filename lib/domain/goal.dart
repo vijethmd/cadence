@@ -1,3 +1,4 @@
+import 'icon_keys.dart';
 import '../core/dates.dart';
 import '../core/hlc.dart';
 import 'syncable.dart';
@@ -48,7 +49,7 @@ class Goal implements Syncable<Goal> {
     required this.startDate,
     required this.deadline,
     required this.createdAt,
-    this.emoji = '🎯',
+    this.icon = defaultGoalIcon,
     this.unit = '',
     this.logs = const [],
     this.removedLogIds = const {},
@@ -63,7 +64,9 @@ class Goal implements Syncable<Goal> {
   @override
   final String id;
   final String title;
-  final String emoji;
+
+  /// Name of the icon, see `icon_keys.dart`.
+  final String icon;
   final double target;
   final String unit;
   final DateTime startDate;
@@ -115,7 +118,7 @@ class Goal implements Syncable<Goal> {
 
   Goal copyWith({
     String? title,
-    String? emoji,
+    String? icon,
     double? target,
     String? unit,
     DateTime? startDate,
@@ -132,7 +135,7 @@ class Goal implements Syncable<Goal> {
     id: id,
     createdAt: createdAt,
     title: title ?? this.title,
-    emoji: emoji ?? this.emoji,
+    icon: icon ?? this.icon,
     target: target ?? this.target,
     unit: unit ?? this.unit,
     startDate: startDate ?? this.startDate,
@@ -175,7 +178,7 @@ class Goal implements Syncable<Goal> {
   Map<String, dynamic> toJson() => {
     'id': id,
     'title': title,
-    'emoji': emoji,
+    'icon': icon,
     'target': target,
     'unit': unit,
     'start': dayKey(startDate),
@@ -198,7 +201,7 @@ class Goal implements Syncable<Goal> {
     return Goal(
       id: json['id'] as String,
       title: json['title'] as String? ?? '',
-      emoji: json['emoji'] as String? ?? '🎯',
+      icon: readIconKey(json, defaultGoalIcon),
       target: (json['target'] as num?)?.toDouble() ?? 0,
       unit: json['unit'] as String? ?? '',
       startDate: parseDayKey(json['start'] as String?) ?? dateOnly(created),

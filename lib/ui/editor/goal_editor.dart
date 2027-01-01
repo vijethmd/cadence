@@ -6,32 +6,13 @@ import '../../core/dates.dart';
 import '../../domain/goal.dart';
 import '../../services/notifications/reminder.dart';
 import '../../state/providers.dart';
+import '../../domain/icon_keys.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
 Future<void> openGoalEditor(BuildContext context, {Goal? goal}) =>
     showAdaptiveSheet(context, builder: (_) => GoalEditor(goal: goal));
-
-const goalEmojis = [
-  '🎯',
-  '🏃',
-  '👟',
-  '💪',
-  '📚',
-  '💧',
-  '🧘',
-  '💰',
-  '✍️',
-  '🎸',
-  '🥗',
-  '😴',
-  '🚴',
-  '🏊',
-  '🧠',
-  '🌱',
-  '🗣️',
-  '💻',
-];
 
 const _cadences = {
   0: 'Never',
@@ -170,7 +151,7 @@ class _GoalEditorState extends ConsumerState<GoalEditor> {
                   children: [
                     PopupMenuButton<String>(
                       tooltip: 'Icon',
-                      onSelected: (e) => _set(_draft.copyWith(emoji: e)),
+                      onSelected: (e) => _set(_draft.copyWith(icon: e)),
                       itemBuilder: (context) => [
                         PopupMenuItem(
                           enabled: false,
@@ -178,13 +159,15 @@ class _GoalEditorState extends ConsumerState<GoalEditor> {
                             width: 240,
                             child: Wrap(
                               children: [
-                                for (final e in goalEmojis)
+                                for (final e in goalIconKeys)
                                   Tappable(
                                     padding: const EdgeInsets.all(8),
                                     onTap: () => Navigator.of(context).pop(e),
-                                    child: Text(
-                                      e,
-                                      style: const TextStyle(fontSize: 22),
+                                    selected: e == _draft.icon,
+                                    child: Icon(
+                                      goalIcon(e),
+                                      size: 22,
+                                      color: p.text,
                                     ),
                                   ),
                               ],
@@ -200,9 +183,10 @@ class _GoalEditorState extends ConsumerState<GoalEditor> {
                           color: p.tag(_draft.colorIndex).bg,
                           borderRadius: BorderRadius.circular(12),
                         ),
-                        child: Text(
-                          _draft.emoji,
-                          style: const TextStyle(fontSize: 24),
+                        child: Icon(
+                          goalIcon(_draft.icon),
+                          size: 24,
+                          color: p.tag(_draft.colorIndex).fg,
                         ),
                       ),
                     ),

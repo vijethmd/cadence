@@ -96,8 +96,8 @@ List<Reminder> locationReminders({
         key: key,
         title: task.title,
         body: event.entered
-            ? '${event.place.emoji} You arrived at ${event.place.name}'
-            : '${event.place.emoji} You left ${event.place.name}',
+            ? 'You arrived at ${event.place.name}'
+            : 'You left ${event.place.name}',
         when: now,
       ),
     );

@@ -17,12 +17,16 @@ class CheckCircle extends StatelessWidget {
     required this.color,
     required this.onTap,
     this.size = 22,
+    this.padding = 9,
   });
 
   final TaskStatus status;
   final Color color;
   final VoidCallback onTap;
   final double size;
+
+  /// Space around the circle that still counts as the tap target.
+  final double padding;
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +43,7 @@ class CheckCircle extends StatelessWidget {
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(9),
+            padding: EdgeInsets.all(padding),
             child: TweenAnimationBuilder<double>(
               tween: Tween(end: done ? 1 : 0),
               duration: const Duration(milliseconds: 380),
@@ -156,7 +160,7 @@ class TaskTile extends ConsumerWidget {
         ),
       if (place != null)
         Pill(
-          '${place.emoji} ${place.name}',
+          place.name,
           icon: task.placeTrigger == PlaceTrigger.arrive
               ? Icons.near_me_outlined
               : Icons.logout,
@@ -230,7 +234,7 @@ class TaskTile extends ConsumerWidget {
               ),
             ),
           ),
-          _TaskMenu(occurrence: occurrence, overdue: overdue),
+          TaskMenu(occurrence: occurrence, overdue: overdue),
         ],
       ),
     );
@@ -239,11 +243,22 @@ class TaskTile extends ConsumerWidget {
 
 enum _Action { skip, unskip, today, tomorrow, edit, delete }
 
-class _TaskMenu extends ConsumerWidget {
-  const _TaskMenu({required this.occurrence, required this.overdue});
+/// The "more" menu for one occurrence: skip, move, edit, delete.
+class TaskMenu extends ConsumerWidget {
+  const TaskMenu({
+    super.key,
+    required this.occurrence,
+    this.overdue = false,
+    this.compact = false,
+    this.color,
+  });
 
   final Occurrence occurrence;
   final bool overdue;
+
+  /// A small button for tight spots such as timeline blocks.
+  final bool compact;
+  final Color? color;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -268,8 +283,14 @@ class _TaskMenu extends ConsumerWidget {
     );
     return PopupMenuButton<_Action>(
       tooltip: 'More',
-      icon: Icon(Icons.more_horiz, size: 18, color: p.faint),
+      icon: compact ? null : Icon(Icons.more_horiz, size: 18, color: p.faint),
       padding: EdgeInsets.zero,
+      child: compact
+          ? Padding(
+              padding: const EdgeInsets.all(3),
+              child: Icon(Icons.more_horiz, size: 15, color: color ?? p.muted),
+            )
+          : null,
       itemBuilder: (context) => [
         if (status == TaskStatus.skipped)
           item(_Action.unskip, Icons.undo, 'Undo skip')

@@ -9,6 +9,8 @@ import 'package:latlong2/latlong.dart';
 
 import '../../domain/place.dart';
 import '../../state/providers.dart';
+import '../../domain/icon_keys.dart';
+import '../icons.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
 
@@ -18,21 +20,6 @@ Future<Place?> openPlaceEditor(BuildContext context, {Place? place}) =>
       maxWidth: 560,
       builder: (_) => PlaceEditor(place: place),
     );
-
-const placeEmojis = [
-  '📍',
-  '🏠',
-  '🏢',
-  '🏋️',
-  '🛒',
-  '🏫',
-  '☕',
-  '🏥',
-  '🌳',
-  '✈️',
-  '🍽️',
-  '⛽',
-];
 
 class PlaceEditor extends ConsumerStatefulWidget {
   const PlaceEditor({super.key, this.place});
@@ -46,7 +33,7 @@ class _PlaceEditorState extends ConsumerState<PlaceEditor> {
   final _map = MapController();
   late final TextEditingController _name;
   final _search = TextEditingController();
-  late String _emoji;
+  late String _icon;
   late double _radius;
   LatLng? _point;
   bool _locating = false;
@@ -61,7 +48,7 @@ class _PlaceEditorState extends ConsumerState<PlaceEditor> {
     super.initState();
     final place = widget.place;
     _name = TextEditingController(text: place?.name ?? '');
-    _emoji = place?.emoji ?? '📍';
+    _icon = place?.icon ?? defaultPlaceIcon;
     _radius = place?.radius ?? 150;
     if (place != null) {
       _point = LatLng(place.lat, place.lng);
@@ -159,7 +146,7 @@ class _PlaceEditorState extends ConsumerState<PlaceEditor> {
         .save(
           base.copyWith(
             name: name,
-            emoji: _emoji,
+            icon: _icon,
             lat: point.latitude,
             lng: point.longitude,
             radius: _radius,
@@ -200,7 +187,7 @@ class _PlaceEditorState extends ConsumerState<PlaceEditor> {
                   children: [
                     PopupMenuButton<String>(
                       tooltip: 'Icon',
-                      onSelected: (e) => setState(() => _emoji = e),
+                      onSelected: (e) => setState(() => _icon = e),
                       itemBuilder: (context) => [
                         PopupMenuItem(
                           enabled: false,
@@ -208,13 +195,15 @@ class _PlaceEditorState extends ConsumerState<PlaceEditor> {
                             width: 200,
                             child: Wrap(
                               children: [
-                                for (final e in placeEmojis)
+                                for (final e in placeIconKeys)
                                   Tappable(
                                     padding: const EdgeInsets.all(8),
                                     onTap: () => Navigator.of(context).pop(e),
-                                    child: Text(
-                                      e,
-                                      style: const TextStyle(fontSize: 22),
+                                    selected: e == _icon,
+                                    child: Icon(
+                                      placeIcon(e),
+                                      size: 22,
+                                      color: p.text,
                                     ),
                                   ),
                               ],
@@ -230,10 +219,7 @@ class _PlaceEditorState extends ConsumerState<PlaceEditor> {
                           color: p.hover,
                           borderRadius: BorderRadius.circular(10),
                         ),
-                        child: Text(
-                          _emoji,
-                          style: const TextStyle(fontSize: 22),
-                        ),
+                        child: Icon(placeIcon(_icon), size: 22, color: p.text),
                       ),
                     ),
                     const SizedBox(width: 12),

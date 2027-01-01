@@ -10,19 +10,14 @@ browser) · **Android:** download the APK from the
 [latest release](https://github.com/vijethmd/cadence/releases/latest)
 
 <p>
-  <img src="docs/screenshots/calendar.jpg" width="62%" alt="Month view on a laptop" />
-  <img src="docs/screenshots/phone.jpg" width="22%" alt="Today view on a phone" />
+  <img src="docs/screenshots/timeline.jpg" width="62%" alt="Week timeline on a laptop" />
+  <img src="docs/screenshots/phone.jpg" width="22%" alt="Day timeline on a phone" />
 </p>
-<p>
-  <img src="docs/screenshots/celebration.jpg" width="48%" alt="Goal achieved celebration" />
-  <img src="docs/screenshots/goal.jpg" width="48%" alt="Goal detail with pace and chart" />
-</p>
-
 ## What it does
 
 | | |
 |---|---|
-| **Plan the day** | A Today view with a progress ring, what is next, overdue items and a seven-day history. A month calendar with an agenda for any day. |
+| **Plan the day** | An hour-by-hour timeline with tasks drawn as blocks, like the calendar apps you know: one day on a phone, a week on a laptop. Tap an empty slot to add a task there. A month calendar with an agenda for any day. |
 | **Do it or don't** | Tick a task to complete it, or mark it "Won't do" so it stops nagging without pretending it happened. Both can be undone. |
 | **Type it like you'd say it** | `Gym tomorrow 6pm for 45 min every week @gym` becomes a weekly 45-minute event at 6 PM tied to your saved Gym place. The parsed details preview as you type. |
 | **Reminders by time** | Pick a lead time per task (at start, 5/10/30 minutes, an hour, a day before). Delivered by the operating system, so they arrive when the app is closed. |
@@ -39,7 +34,7 @@ browser) · **Android:** download the APK from the
 | Device | How |
 |---|---|
 | Laptop (macOS, Windows, Linux) | Open the [web app](https://vijethmd.github.io/cadence/) and choose **Install** in the browser's address bar to get it in its own window with a dock icon. |
-| Android phone | Install `cadence-1.0.0.apk` from the [release page](https://github.com/vijethmd/cadence/releases/latest). |
+| Android phone | Install `cadence-1.1.0.apk` from the [release page](https://github.com/vijethmd/cadence/releases/latest). |
 | iPhone | Open the web app in Safari and use **Share → Add to Home Screen**, or build the native app from source with Xcode. |
 | macOS native app | `flutter build macos` (needs Xcode). |
 
@@ -123,7 +118,7 @@ tracks location while a task is actually tied to a place.
 ```bash
 flutter pub get
 flutter run -d chrome        # or an Android device
-flutter test                 # 93 tests: domain rules, sync convergence, reminders, geofencing, UI
+flutter test                 # 106 tests: domain rules, sync convergence, reminders, geofencing, UI
 flutter analyze
 python3 tool/generate_icons.py   # redraw the app icon for every platform
 ```

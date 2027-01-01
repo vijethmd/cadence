@@ -58,7 +58,7 @@ List<Reminder> planReminders({
       out.add(
         Reminder(
           key: 'goal:${goal.id}@${dayKey(day)}',
-          title: '${goal.emoji} ${goal.title}',
+          title: goal.title,
           body: GoalPace(goal, day).reminderBody,
           when: when,
         ),

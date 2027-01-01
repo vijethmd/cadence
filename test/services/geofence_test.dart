@@ -9,7 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 const gym = Place(
   id: 'gym',
   name: 'Gym',
-  emoji: '🏋️',
+  icon: 'gym',
   lat: 12.9700,
   lng: 77.5900,
   radius: 150,
@@ -114,7 +114,7 @@ void main() {
         now: now,
       ).single;
       expect(r.title, 'Leg day');
-      expect(r.body, '🏋️ You arrived at Gym');
+      expect(r.body, 'You arrived at Gym');
     });
 
     test('only the matching trigger fires', () {
@@ -129,7 +129,7 @@ void main() {
         now: now,
       ).single;
       expect(out.key, startsWith('place:b@'));
-      expect(out.body, '🏋️ You left Gym');
+      expect(out.body, 'You left Gym');
     });
 
     test('dated tasks prompt on their day or when overdue, not before', () {
